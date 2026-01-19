@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Absensi QR</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+body { font-family: Arial; text-align:center }
+#reader { width:300px; margin:auto }
+</style>
+</head>
+<body>
+
+<h2>📌 Absensi QR</h2>
+<p>Scan QR → otomatis HADIR</p>
+
+<div id="reader"></div>
+
+<script>
+function onScanSuccess(qrText) {
+  alert("✅ HADIR\nKode: " + qrText + "\nWaktu: " + new Date().toLocaleString());
+}
+
+let scanner = new Html5QrcodeScanner(
+  "reader",
+  { fps: 10, qrbox: 250 },
+  false
+);
+
+scanner.render(onScanSuccess);
+</script>
+
+</body>
+</html>
